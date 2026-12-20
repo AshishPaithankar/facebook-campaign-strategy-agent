@@ -1,92 +1,132 @@
 # AI-Powered Facebook Campaign Strategy Agent
 
-An AI-powered marketing automation project that generates structured Facebook campaign strategies using product information, AI-powered content generation, and real-time market research.
+An AI-powered marketing automation system that combines real-time market research, generative AI, and image generation to automate Facebook campaign strategy development.
+
+Developed as part of an AI research project at **IIT Bombay**, this project demonstrates how AI and workflow automation can streamline marketing research, campaign planning, content generation, and asset creation.
 
 ## Project Overview
 
-Developed as part of an AI research project at IIT Bombay, this solution aims to automate parts of the pre-campaign research and Facebook marketing strategy creation process.
+The system accepts product and campaign information through a Make.com webhook, retrieves relevant market research using external APIs, and leverages Google Gemini to generate structured Facebook marketing strategies.
 
-The workflow accepts product and campaign information, gathers relevant market insights, and uses Google's Gemini model to generate a structured campaign strategy.
+It also includes conditional image-generation workflows that use brand and product assets to create advertising visuals. The generated campaign information and assets are integrated with Google Workspace services for storage and reporting.
 
-## Objectives
+## Project Objectives
 
 - Automate pre-campaign market research.
-- Gather relevant product pricing and market information.
-- Generate AI-assisted Facebook campaign strategies.
-- Reduce repetitive manual research and strategy preparation.
-- Produce structured marketing recommendations from user inputs.
+- Retrieve competitor pricing and relevant market insights.
+- Generate AI-assisted Facebook marketing strategies.
+- Identify target audiences and suitable advertising formats.
+- Generate campaign captions and messaging recommendations.
+- Create advertising visuals using AI image generation.
+- Organize campaign information and generated reports.
 
-## Workflow Architecture
+## System Architecture
 
-The automation is built using Make.com and integrates external APIs with a generative AI model.
+The solution is implemented using Make.com as the workflow orchestration platform, integrating market research APIs, generative AI models, image generation services, and Google Workspace applications.
 
-**High-level workflow:**
+### High-Level Workflow
 
-1. **Input Collection:** Receives product and campaign details through a custom webhook.
-2. **Market Research:** Uses SerpApi to retrieve Google search results and Google News information relevant to the product and target location.
-3. **Research Aggregation:** Organizes the retrieved information into structured market research data.
-4. **AI Strategy Generation:** Sends the product details and research context to Gemini 2.5 Flash.
-5. **Structured Output:** Generates a JSON-formatted Facebook campaign strategy.
+1. **Input Collection:** Receives product, brand, pricing, location, language, campaign and image information through a custom webhook.
+2. **Market Research:** Uses SerpApi to retrieve Google Search results related to competitor pricing and general market insights, along with Google News results.
+3. **Research Aggregation:** Combines the retrieved information into a structured JSON object.
+4. **AI Strategy Generation:** Uses Google Gemini 2.5 Flash to generate campaign strategies based on product information and market research.
+5. **Conditional Image Generation:** Follows different processing paths depending on whether a product image is provided.
+6. **Asset Generation and Storage:** Uses Gemini and Replicate for image-generation processing and Google Drive for storing generated assets.
+7. **Campaign Reporting:** Integrates Google Sheets and Google Docs for campaign data storage and report generation.
+8. **Final Response:** Prepares and returns structured JSON through the webhook response module.
+
+**Detailed Architecture:** [View System Architecture](docs/architecture.md)
 
 ## Technologies Used
 
-- Make.com – Workflow automation and API orchestration
-- Google Gemini 2.5 Flash – Generative AI for campaign strategy creation
-- SerpApi – Google Search and Google News data retrieval
-- REST APIs – Integration between workflow components
-- JSON – Structured input and output handling
-- Prompt Engineering – Guiding the AI model to generate campaign recommendations
+| Technology | Purpose |
+|---|---|
+| Make.com | Workflow automation and orchestration |
+| Google Gemini 2.5 Flash | AI-powered campaign strategy generation |
+| SerpApi | Google Search and Google News retrieval |
+| Replicate API | AI image generation |
+| Google Sheets | Campaign information storage |
+| Google Drive | Asset storage |
+| Google Docs | Marketing report generation |
+| HTTP / REST APIs | External service integration |
+| JSON | Structured data exchange |
+| Prompt Engineering | Guiding AI-generated campaign recommendations |
 
-## Campaign Strategy Components
+## Key Features
 
-The workflow is designed to generate recommendations covering:
+### 1. Automated Market Research
+Retrieves product-related search results, competitor pricing information, and relevant industry news to provide market context for campaign planning.
+
+### 2. AI-Powered Campaign Strategy
+Uses Gemini 2.5 Flash to generate structured recommendations covering:
 
 - Campaign strategy overview
 - Target audience segmentation
 - Audience interests and demographics
-- Messaging and advertising recommendations
-- Facebook ad format suggestions
+- Messaging and value propositions
+- Facebook advertising format recommendations
 - Campaign captions and calls to action
-- Competitor and product pricing insights
+- Competitor pricing analysis
+- Pricing recommendations
 - Campaign success metrics
-- Research-based marketing recommendations
+- Research-based recommendations
 
-## Project Structure
+### 3. Conditional AI Image Generation
+Supports two image-generation paths:
+
+- **Without a product image:** Uses available brand assets and generated prompts to create conceptual advertising visuals.
+- **With a product image:** Incorporates the supplied product image and brand assets into the image-generation workflow.
+
+Both paths integrate with the Replicate API for image generation.
+
+### 4. Campaign Data and Reporting
+Integrates Google Workspace services to store campaign information, manage generated assets, and prepare marketing reports.
+
+## Repository Structure
 
 ```text
 facebook-campaign-strategy-agent/
 │
 ├── README.md
-├── workflow/
-│   └── facebook_campaign_workflow.json
 │
-├── docs/
+├── facebook_campaign_workflow.json
 │
-├── screenshots/
-│
-└── examples/
+└── docs/
+    ├── README.md
+    └── architecture.md
 ```
 
 ## Setup and Usage
 
-This project uses a Make.com scenario and external API integrations.
+The project is based on a Make.com scenario with external API integrations.
 
 To reproduce the workflow:
 
-1. Import the exported scenario into Make.com.
+1. Import the exported Make.com scenario into Make.com.
 2. Configure the required API connections and credentials securely.
 3. Configure the webhook and required input fields.
-4. Activate the scenario.
-5. Submit product and campaign information through the configured webhook.
-6. Review the generated campaign strategy.
+4. Verify the Google Workspace integrations and resource permissions.
+5. Activate the scenario.
+6. Submit product and campaign information through the configured webhook.
+7. Review the generated campaign strategy, assets, and reports.
 
-**Note:** API credentials are not included in this repository. Users must configure their own credentials before running the workflow.
+**Note:** The exported workflow is provided for architectural reference and reproduction. API credentials and private connection details are not included. Users must configure their own integrations and credentials before execution.
 
-## Important Notes
+## Limitations and Considerations
 
-- AI-generated campaign strategies should be reviewed before being used in real advertising campaigns.
-- Market research results depend on the availability and quality of external search data.
-- Generated recommendations and projected metrics should not be treated as guaranteed campaign performance.
+- The quality of market research depends on the availability and relevance of external search results.
+- AI-generated recommendations should be reviewed before being used in actual advertising campaigns.
+- Competitor pricing and market recommendations may require independent verification.
+- Generated campaign metrics are recommendations, not guaranteed performance outcomes.
+- Successful execution depends on valid API credentials, service availability, and correctly configured integrations.
+
+## Future Improvements
+
+- Implement stronger validation of AI-generated JSON responses.
+- Improve source attribution and verification for competitor pricing.
+- Add automated error handling and retry mechanisms.
+- Introduce campaign performance tracking and feedback-based optimization.
+- Improve monitoring and logging across workflow modules.
 
 ## Author
 
@@ -98,4 +138,4 @@ MSc Statistics and Data Science | AI & Generative AI
 
 ---
 
-*This project demonstrates the application of workflow automation, API integration, prompt engineering, market research retrieval, and generative AI in marketing strategy development.*
+*This project demonstrates the practical application of generative AI, prompt engineering, market research retrieval, API integration, conditional automation, and AI-powered content generation in marketing strategy development.*
