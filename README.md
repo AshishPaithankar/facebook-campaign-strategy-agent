@@ -24,6 +24,14 @@ It also includes conditional image-generation workflows that use brand and produ
 
 The solution is implemented using Make.com as the workflow orchestration platform, integrating market research APIs, generative AI models, image generation services, and Google Workspace applications.
 
+## Technical Documentation
+
+Explore the implementation details and system design:
+
+- [System Architecture](docs/architecture.md) – High-level workflow architecture, integrations and data flow.
+- [Technical Deep Dive](docs/technical-deep-dive.md) – Detailed explanation of webhook inputs, market research, Gemini strategy generation, conditional image generation and Google Workspace integration.
+- [Make.com Workflow Export](facebook_campaign_workflow.json) – Sanitized workflow configuration for technical reference.
+
 ### High-Level Workflow
 
 1. **Input Collection:** Receives product, brand, pricing, location, language, campaign and image information through a custom webhook.
